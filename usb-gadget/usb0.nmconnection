@@ -1,0 +1,17 @@
+[connection]
+id=usb0-gadget
+uuid=7a3c2f10-9b1e-4d5a-8c6f-0123456789ab
+type=ethernet
+interface-name=usb0
+autoconnect=true
+autoconnect-priority=100
+
+[ipv4]
+method=manual
+address1=192.168.7.2/24
+# Niemals Default-Route ueber den Debug-Link - sonst versucht der Pi,
+# Internet ueber den PC zu routen.
+never-default=true
+
+[ipv6]
+method=disabled

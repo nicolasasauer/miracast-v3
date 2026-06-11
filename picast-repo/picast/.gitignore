@@ -1,0 +1,10 @@
+# Lokale Test-Artefakte
+*.log
+*.pcap
+*.ts
+
+# Editor/OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

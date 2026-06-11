@@ -1,0 +1,17 @@
+[Unit]
+Description=PiCast Miracast Discovery (Phase 1)
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/picast/picast-discovery.sh
+Restart=on-failure
+RestartSec=5
+# Sauberes Aufraeumen (wlan0 zurueck an NM) braucht etwas Zeit
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

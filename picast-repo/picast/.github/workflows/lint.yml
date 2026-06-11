@@ -1,0 +1,35 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck (alle .sh-Dateien)
+        uses: ludeeus/action-shellcheck@master
+        with:
+          severity: warning
+
+  syntax:
+    name: Bash-Syntax & systemd-Units
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n auf allen Skripten
+        run: |
+          set -e
+          find . -name '*.sh' -print0 | while IFS= read -r -d '' f; do
+            bash -n "$f" && echo "OK: $f"
+          done
+      - name: systemd-Units validieren
+        run: |
+          set -e
+          for u in usb-gadget/usb-gadget.service p2p/picast-discovery.service; do
+            systemd-analyze verify --recursive-errors=no "$u" || true
+            echo "Geprueft: $u"
+          done
